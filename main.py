@@ -1,0 +1,30 @@
+def show_main_menu():
+    print("\n===== STUDENT ACADEMIC PLANNER =====")
+    print("1. Course Management")
+    print("2. Task Management")
+    print("3. Progress Summary")
+    print("4. Exit")
+
+def get_menu_choice():
+    while True:
+        try:
+            choice= int(input("enter your choice!\n"))
+            if 1<=choice<=4:
+                return choice
+            else:
+                print("Please enter a number between 1 and 4")
+        except ValueError:
+            print("Invalid input.Please enter a number")
+
+while True:
+    show_main_menu()
+    choice= get_menu_choice()
+    if choice==1:
+        print("\nYou selected Course Management")
+    elif choice==2:
+        print("\nYou selected Task Management")
+    elif choice==3:
+        print("\nYou selected progress summary.")
+    else:
+        print("Thank you for using STUDENT ACADEMIC PLANNER")
+        break
