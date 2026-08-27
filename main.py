@@ -16,11 +16,36 @@ def get_menu_choice():
         except ValueError:
             print("Invalid input.Please enter a number")
 
+def show_course_menu():
+    print("===== COURSE MANAGEMENT =====")
+    print("1. Add Course")
+    print("2. View Courses")
+    print("3. Back to Main Menu")
+
+def get_course_choice():
+    while True:
+        try:
+            choice= int(input("enter your choice!\n"))
+            if 1<=choice<=3:
+                return choice
+            else:
+                print("Please enter a number between 1 and 3")
+        except ValueError:
+            print("Invalid input.Please enter a number")
+
 while True:
     show_main_menu()
     choice= get_menu_choice()
     if choice==1:
-        print("\nYou selected Course Management")
+        while True:
+            show_course_menu()
+            course_choice= get_course_choice()
+            if course_choice==1:
+                print("Add Course selected")
+            elif course_choice==2:
+                print("View Courses selected")
+            else:
+                break
     elif choice==2:
         print("\nYou selected Task Management")
     elif choice==3:
