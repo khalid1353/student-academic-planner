@@ -1,3 +1,5 @@
+courses = []
+
 def show_main_menu():
     print("\n===== STUDENT ACADEMIC PLANNER =====")
     print("1. Course Management")
@@ -33,6 +35,21 @@ def get_course_choice():
         except ValueError:
             print("Invalid input.Please enter a number")
 
+def add_course():
+    course_code = input("Enter your course code")
+    course_name = input("Enter your course name")
+    course = f"{course_code}: {course_name}"
+    courses.append(course)
+    print(f"{course}\nAdded course successfully.")
+
+def view_courses():
+    if courses==[]:
+        print("No courses added yet.")
+    else:
+        print("===== YOUR COURSES =====")
+        for i in range(len(courses)):
+            print(f"{i+1}. {courses[i]}")
+
 while True:
     show_main_menu()
     choice= get_menu_choice()
@@ -41,9 +58,9 @@ while True:
             show_course_menu()
             course_choice= get_course_choice()
             if course_choice==1:
-                print("Add Course selected")
+                add_course()
             elif course_choice==2:
-                print("View Courses selected")
+                view_courses()
             else:
                 break
     elif choice==2:
